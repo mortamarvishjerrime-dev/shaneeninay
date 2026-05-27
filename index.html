@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Profile | Budgetly</title>
+
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<nav class="premium-nav">
+
+  <h1>Budgetly</h1>
+
+  <div class="nav-links">
+    <a href="home.html">Dashboard</a>
+    <a href="tracker.html">Tracker</a>
+    <a href="budget.html">Budget</a>
+    <a href="reports.html">Reports</a>
+    <a class="active" href="index.html">Profile</a>
+  </div>
+
+  <div class="nav-profile">
+    <div class="nav-avatar" id="navAvatar">👤</div>
+    <span id="navName">Student</span>
+  </div>
+
+</nav>
+
+<main class="profile-page">
+
+<!-- PROFILE FORM -->
+<section id="profileForm" class="profile-form-section">
+
+<div class="profile-form-card">
+
+  <h2>Create Your Profile</h2>
+
+  <p>
+    Complete your student financial profile
+    to access your budgeting dashboard.
+  </p>
+
+<div class="profile-upload-wrap">
+
+  <div class="profile-preview">
+    <img id="profilePreview" class="hidden" alt="Profile Picture">
+    <span id="previewInitial">👤</span>
+  </div>
+
+  <div class="upload-content">
+
+    <label for="profileImageInput" class="upload-btn">
+      Upload Profile Picture
+    </label>
+
+    <p id="uploadStatus" class="upload-status">
+      No photo selected
+    </p>
+
+  </div>
+
+  <input
+    id="profileImageInput"
+    type="file"
+    accept="image/*"
+    hidden
+  >
+
+</div>
+
+    <input
+      id="profileImageInput"
+      type="file"
+      accept="image/*"
+    >
+
+  </div>
+
+  <div class="profile-form-grid">
+
+    <div class="input-group">
+      <label>Full Name</label>
+
+      <input
+        id="fullName"
+        type="text"
+        placeholder="Enter full name"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Student ID</label>
+
+      <input
+        id="studentId"
+        type="text"
+        placeholder="Enter student ID"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+
+      <input
+        id="email"
+        type="text"
+        placeholder="Enter email"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Course / Year</label>
+
+      <input
+        id="course"
+        type="text"
+        placeholder="BSIT - 2nd Year"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Monthly Budget</label>
+
+      <input
+        id="monthlyBudget"
+        type="number"
+        placeholder="₱ 0.00"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Savings Goal</label>
+
+      <input
+        id="savingsGoal"
+        type="number"
+        placeholder="₱ 0.00"
+      >
+    </div>
+
+    <div class="add-savings-card">
+  <div>
+    <h3>Add Savings</h3>
+    <p>Record money you saved toward your goal.</p>
+  </div>
+
+  <div class="savings-form">
+    <input id="savingsAmount" type="number" placeholder="Enter savings amount">
+    <button type="button" onclick="addSavings()">Add Savings</button>
+  </div>
+</div>
+
+    <div class="input-group full-width">
+      <label>Current Balance</label>
+
+      <input
+        id="currentBalance"
+        type="number"
+        placeholder="₱ 0.00"
+      >
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="save-profile-btn"
+    onclick="saveProfile()"
+  >
+    Save Profile
+  </button>
+
+</div>
+
+</section>
+
+<!-- PROFILE DASHBOARD -->
+<section id="profileContent" class="profile-dashboard hidden">
+
+<!-- HERO -->
+<section class="profile-hero">
+
+  <div class="profile-left">
+
+    <div class="profile-picture">
+
+      <img
+        id="profileImage"
+        class="hidden"
+        alt="Profile Picture"
+      >
+
+      <span id="profileInitial">J</span>
+
+    </div>
+
+    <div>
+
+      <h2 id="displayName">
+        Student Name
+      </h2>
+
+      <p id="displayCourse">
+        Course / Year
+      </p>
+
+      <div class="profile-tags">
+
+        <span>Budget Tracker</span>
+        <span>Student</span>
+        <span>Finance Dashboard</span>
+
+        <button
+  type="button"
+  class="logout-btn"
+  onclick="logoutProfile()"
+>
+  Logout
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="edit-profile-btn"
+    onclick="editProfile()"
+  >
+    Edit Profile
+  </button>
+
+</section>
+
+<!-- CONTENT -->
+<section class="profile-grid">
+
+<!-- LEFT -->
+<div class="profile-info-card">
+
+  <div class="card-header">
+
+    <h3>Personal Information</h3>
+
+    <span>👤</span>
+
+  </div>
+
+  <div class="info-list">
+
+    <div class="info-box">
+      <small>FULL NAME</small>
+      <h4 id="nameValue">---</h4>
+    </div>
+
+    <div class="info-box">
+      <small>STUDENT ID</small>
+      <h4 id="idValue">---</h4>
+    </div>
+
+    <div class="info-box">
+      <small>EMAIL ADDRESS</small>
+      <h4 id="emailValue">---</h4>
+    </div>
+
+    <div class="info-box">
+      <small>COURSE / YEAR</small>
+      <h4 id="courseValue">---</h4>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="profile-right-side">
+
+  <div class="finance-cards">
+
+    <div class="financial-card light-card">
+
+      <div class="financial-icon">💰</div>
+
+      <small>MONTHLY BUDGET</small>
+
+      <h3 id="budgetValue">₱0</h3>
+
+      <p>Planned monthly allowance</p>
+
+    </div>
+
+    <div class="financial-card dark-card">
+
+      <div class="financial-icon">🏦</div>
+
+      <small>CURRENT BALANCE</small>
+
+      <h3 id="balanceValue">₱0</h3>
+
+      <p>Available remaining balance</p>
+
+    </div>
+
+  </div>
+
+  <div class="goal-progress-card">
+
+    <div class="goal-top">
+
+      <div>
+
+        <h3>Savings Goal</h3>
+
+        <h2 id="goalValue">₱0</h2>
+
+      </div>
+
+      <span>🎯</span>
+
+    </div>
+
+    <div class="goal-progress-bar">
+      <span id="savingBar"></span>
+    </div>
+
+    <p id="savingText">
+      0% of savings goal completed
+    </p>
+
+  </div>
+
+  <div class="premium-tip-card">
+
+    <div class="tip-icon">💡</div>
+
+    <div>
+
+      <small>SMART FINANCIAL TIP</small>
+
+      <h3 id="tipText">
+        Loading tip...
+      </h3>
+
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
